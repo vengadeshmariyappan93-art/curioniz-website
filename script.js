@@ -3,12 +3,10 @@
    script.js
    --------------------------------------------------------------------------
    1. Google Apps Script endpoint + inquiry form (fetch POST, loading/success/error)
-   2. Workshop tabs (01–04, counter, Prev/Next, keyboard arrows, 220ms fade)
-   3. Grade-wise learning track tabs
-   4. FAQ accordion (one answer open at a time)
-   5. Program CTA pre-selection in the inquiry form
-   6. Scroll reveal (IntersectionObserver, 14px upward fade, 50ms stagger)
-   7. Logo image fallback and dynamic copyright year
+   2. FAQ accordion (one answer open at a time)
+   3. Program CTA pre-selection in the inquiry form
+   4. Scroll reveal (IntersectionObserver, 14px upward fade, 50ms stagger)
+   5. Logo image fallback and dynamic copyright year
    ========================================================================== */
 
 /* Google Apps Script Web App URL (Deploy > New deployment > Web app, access: Anyone).
@@ -114,127 +112,7 @@ function initInquiryForm() {
 }
 
 /* --------------------------------------------------------------------------
-   2. Workshop tabs
-   -------------------------------------------------------------------------- */
-function initWorkshopTabs() {
-  const root = document.querySelector("[data-workshop]");
-  if (!root) return;
-
-  const tablist = root.querySelector(".workshop-tabs");
-  const tabs = Array.from(root.querySelectorAll(".workshop-tab"));
-  const panels = Array.from(root.querySelectorAll(".workshop-panel"));
-  const currentEl = root.querySelector("[data-workshop-current]");
-  const prevBtn = root.querySelector("[data-workshop-prev]");
-  const nextBtn = root.querySelector("[data-workshop-next]");
-  if (!tablist || !tabs.length || tabs.length !== panels.length) return;
-
-  let index = 0;
-
-  function activate(nextIndex, shouldFocus) {
-    index = ((nextIndex % tabs.length) + tabs.length) % tabs.length;
-
-    tabs.forEach(function (tab, i) {
-      const active = i === index;
-      tab.classList.toggle("is-active", active);
-      tab.setAttribute("aria-selected", String(active));
-      tab.tabIndex = active ? 0 : -1;
-      if (active && shouldFocus) tab.focus();
-    });
-
-    panels.forEach(function (panel) {
-      panel.classList.remove("is-active");
-      panel.hidden = true;
-    });
-
-    const activePanel = panels[index];
-    if (activePanel) {
-      activePanel.hidden = false;
-      void activePanel.offsetWidth; // restart the 220ms fade
-      activePanel.classList.add("is-active");
-    }
-
-    if (currentEl) currentEl.textContent = String(index + 1).padStart(2, "0");
-  }
-
-  tabs.forEach(function (tab, i) {
-    tab.addEventListener("click", function () { activate(i, false); });
-  });
-
-  tablist.addEventListener("keydown", function (event) {
-    let target = null;
-    if (event.key === "ArrowRight") target = index + 1;
-    else if (event.key === "ArrowLeft") target = index - 1;
-    else if (event.key === "Home") target = 0;
-    else if (event.key === "End") target = tabs.length - 1;
-    if (target === null) return;
-    event.preventDefault();
-    activate(target, true);
-  });
-
-  if (prevBtn) prevBtn.addEventListener("click", function () { activate(index - 1, false); });
-  if (nextBtn) nextBtn.addEventListener("click", function () { activate(index + 1, false); });
-
-  activate(0, false);
-}
-
-/* --------------------------------------------------------------------------
-   3. Grade-wise learning track
-   -------------------------------------------------------------------------- */
-function initGradeTabs() {
-  const root = document.querySelector("[data-grade-track]");
-  if (!root) return;
-
-  const tablist = root.querySelector(".grade-tabs");
-  const tabs = Array.from(root.querySelectorAll(".grade-tab"));
-  const panels = Array.from(root.querySelectorAll(".grade-panel"));
-  if (!tablist || !tabs.length || tabs.length !== panels.length) return;
-
-  let index = 0;
-
-  function activate(nextIndex, shouldFocus) {
-    index = ((nextIndex % tabs.length) + tabs.length) % tabs.length;
-
-    tabs.forEach(function (tab, i) {
-      const active = i === index;
-      tab.classList.toggle("is-active", active);
-      tab.setAttribute("aria-selected", String(active));
-      tab.tabIndex = active ? 0 : -1;
-      if (active && shouldFocus) tab.focus();
-    });
-
-    panels.forEach(function (panel) {
-      panel.classList.remove("is-active");
-      panel.hidden = true;
-    });
-
-    const activePanel = panels[index];
-    if (activePanel) {
-      activePanel.hidden = false;
-      void activePanel.offsetWidth; // restart the 220ms fade
-      activePanel.classList.add("is-active");
-    }
-  }
-
-  tabs.forEach(function (tab, i) {
-    tab.addEventListener("click", function () { activate(i, false); });
-  });
-
-  tablist.addEventListener("keydown", function (event) {
-    let target = null;
-    if (event.key === "ArrowRight") target = index + 1;
-    else if (event.key === "ArrowLeft") target = index - 1;
-    else if (event.key === "Home") target = 0;
-    else if (event.key === "End") target = tabs.length - 1;
-    if (target === null) return;
-    event.preventDefault();
-    activate(target, true);
-  });
-
-  activate(0, false);
-}
-
-/* --------------------------------------------------------------------------
-   4. FAQ accordion (one answer open at a time)
+   2. FAQ accordion (one answer open at a time)
    -------------------------------------------------------------------------- */
 function initFaq() {
   const items = Array.from(document.querySelectorAll(".faq-item"));
@@ -261,7 +139,7 @@ function initFaq() {
 }
 
 /* --------------------------------------------------------------------------
-   5. Program CTA pre-selection
+   3. Program CTA pre-selection
    -------------------------------------------------------------------------- */
 function initProgramPreselect() {
   const select = document.getElementById("program");
@@ -282,7 +160,7 @@ function initProgramPreselect() {
 }
 
 /* --------------------------------------------------------------------------
-   6. Scroll reveal — IntersectionObserver, opacity + transform only.
+   4. Scroll reveal — IntersectionObserver, opacity + transform only.
       Cards in the same visual row are staggered by at most 50ms.
    -------------------------------------------------------------------------- */
 function initScrollReveal() {
@@ -348,7 +226,7 @@ function initScrollReveal() {
 }
 
 /* --------------------------------------------------------------------------
-   7. Logo fallback and copyright year
+   5. Logo fallback and copyright year
    -------------------------------------------------------------------------- */
 function initLogoFallback() {
   Array.from(document.querySelectorAll(".brand-img")).forEach(function (img) {
@@ -373,8 +251,6 @@ function initCopyrightYear() {
    -------------------------------------------------------------------------- */
 function initCurioniz() {
   initInquiryForm();
-  initWorkshopTabs();
-  initGradeTabs();
   initFaq();
   initProgramPreselect();
   initScrollReveal();

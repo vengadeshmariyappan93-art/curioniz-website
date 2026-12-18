@@ -6,8 +6,8 @@
    3. Shared components
    4. Header
    5. Hero & metrics
-   6. Workshop tabs
-   7. About & grade tracks
+   6. Workshop
+   7. About
    8. Programs
    9. Curriculum pillars
   10. Campus delivery
@@ -253,18 +253,49 @@ main[id] {
 /* 3. Shared components
    -------------------------------------------------------------------------- */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 46px;
   padding: 0 20px;
+  overflow: hidden;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1;
   text-align: center;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  isolation: isolate;
+  transition: transform 0.18s ease, box-shadow 0.22s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -80%;
+  z-index: -1;
+  width: 48%;
+  height: 220%;
+  background: linear-gradient(115deg, transparent 15%, rgba(255, 255, 255, 0.42) 50%, transparent 85%);
+  transform: translateX(-120%) skewX(-18deg);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+.btn:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+.btn:not(:disabled):hover::after,
+.btn:not(:disabled):focus-visible::after {
+  transform: translateX(360%) skewX(-18deg);
+}
+
+.btn:not(:disabled):active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.08s;
 }
 
 .btn-gold {
@@ -273,9 +304,10 @@ main[id] {
   color: #171225;
 }
 
-.btn-gold:hover {
+.btn-gold:not(:disabled):hover {
   border-color: #c7a132;
   background: #c7a132;
+  box-shadow: 0 10px 22px -8px rgba(217, 177, 61, 0.65), 0 2px 6px rgba(120, 92, 15, 0.22);
 }
 
 .btn-outline {
@@ -284,9 +316,14 @@ main[id] {
   color: var(--ink);
 }
 
-.btn-outline:hover {
+.btn-outline::after {
+  background: linear-gradient(115deg, transparent 15%, rgba(109, 63, 214, 0.24) 50%, transparent 85%);
+}
+
+.btn-outline:not(:disabled):hover {
   border-color: var(--purple);
   color: var(--purple);
+  box-shadow: 0 10px 22px -10px rgba(109, 63, 214, 0.38);
 }
 
 .btn-outline-light {
@@ -295,9 +332,10 @@ main[id] {
   color: var(--white);
 }
 
-.btn-outline-light:hover {
+.btn-outline-light:not(:disabled):hover {
   border-color: var(--gold);
   color: var(--gold);
+  box-shadow: 0 10px 22px -10px rgba(217, 177, 61, 0.45);
 }
 
 .btn-sm {
@@ -311,30 +349,25 @@ main[id] {
   opacity: 0.62;
 }
 
-.chip,
+.btn:disabled::after {
+  display: none;
+}
+
 .chip-gold {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
   padding: 5px 9px;
+  border: 1px solid #e8d9a6;
   border-radius: var(--radius-sm);
+  background: #fbf6e6;
+  color: var(--gold-text);
   font-size: 0.625rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   line-height: 1.3;
   text-transform: uppercase;
   white-space: nowrap;
-}
-
-.chip {
-  border: 1px solid var(--line);
-  color: var(--ink-soft);
-}
-
-.chip-gold {
-  border: 1px solid #e8d9a6;
-  background: #fbf6e6;
-  color: var(--gold-text);
 }
 
 /* 4. Header
@@ -485,79 +518,17 @@ main[id] {
   line-height: 1.4;
 }
 
-/* 6. Workshop tabs
+/* 6. Workshop
    -------------------------------------------------------------------------- */
-.workshop {
-  border-top: 1px solid var(--line);
-}
-
-.workshop-tabs {
+.workshop-card {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-bottom: 1px solid var(--line);
-}
-
-.workshop-tab {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-bottom: -1px;
-  padding: 18px 8px;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: transparent;
-  color: var(--ink-soft);
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.4;
-  text-align: left;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.workshop-tab:hover {
-  color: var(--ink);
-}
-
-.workshop-tab.is-active {
-  border-bottom-color: var(--gold);
-  color: var(--ink);
-}
-
-.tab-num {
-  flex-shrink: 0;
-  color: var(--ink-soft);
-  font-size: 0.6875rem;
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-}
-
-.workshop-tab.is-active .tab-num {
-  color: var(--gold-text);
-}
-
-.workshop-panel {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.75fr);
-  gap: 64px;
-  padding: 44px 0 48px;
-}
-
-.workshop-panel[hidden] {
-  display: none;
-}
-
-.workshop-panel.is-active {
-  animation: panel-fade 0.22s ease-out both;
-}
-
-.panel-tag {
-  margin: 0 0 12px;
-  color: var(--purple);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  line-height: 1.4;
-  text-transform: uppercase;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 48px;
+  align-items: center;
+  padding: 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
 }
 
 .workshop-copy h3 {
@@ -566,48 +537,58 @@ main[id] {
   line-height: 1.15;
 }
 
-.workshop-copy > p:last-child {
-  max-width: 620px;
+.workshop-copy p {
+  max-width: 560px;
   margin: 0;
   color: var(--ink-soft);
   font-size: 1rem;
 }
 
-.workshop-specs {
-  padding-left: 32px;
-  border-left: 1px solid var(--line);
+.workshop-cta {
+  margin-top: 28px;
 }
 
-.spec-label {
+.deliver-box {
+  padding: 26px 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.deliver-label {
   margin: 0 0 12px;
   color: var(--ink-soft);
   font-size: 0.625rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   line-height: 1.4;
-  text-transform: uppercase;
 }
 
-.spec-list {
+.deliver-list {
   margin: 0;
   padding: 0;
   border-top: 1px solid var(--line);
   list-style: none;
 }
 
-.spec-list li {
+.deliver-list li {
   position: relative;
-  padding: 14px 0 14px 18px;
+  padding: 12px 0 12px 18px;
   border-bottom: 1px solid var(--line);
   color: var(--ink);
   font-size: 0.9375rem;
   line-height: 1.4;
 }
 
-.spec-list li::before {
+.deliver-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.deliver-list li::before {
   content: "";
   position: absolute;
-  top: 50%;
+  top: calc(12px + 0.7em);
   left: 0;
   width: 5px;
   height: 5px;
@@ -617,11 +598,8 @@ main[id] {
 }
 
 .workshop-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 20px 0;
+  margin-top: 22px;
+  padding-top: 18px;
   border-top: 1px solid var(--line);
 }
 
@@ -636,71 +614,12 @@ main[id] {
   font-weight: 600;
 }
 
-.workshop-foot-copy {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-}
-
-.workshop-link {
-  padding-bottom: 2px;
-  border-bottom: 1px solid #d9cff2;
-  color: var(--purple);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.4;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.workshop-link:hover {
-  border-bottom-color: var(--ink);
-  color: var(--ink);
-}
-
-.workshop-controls {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  gap: 16px;
-}
-
-.workshop-count {
-  min-width: 52px;
-  color: var(--ink-soft);
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
-
-.workshop-count strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.text-btn {
-  padding: 8px 0;
-  border: 0;
-  border-bottom: 1px solid transparent;
-  background: none;
-  color: var(--ink-soft);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.4;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.text-btn:hover {
-  border-bottom-color: var(--purple);
-  color: var(--purple);
-}
-
-/* 7. About & grade tracks
+/* 7. About
    -------------------------------------------------------------------------- */
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
+  align-items: stretch;
   gap: 80px;
 }
 
@@ -750,12 +669,13 @@ main[id] {
 }
 
 .about-side {
-  display: grid;
-  gap: 20px;
+  display: flex;
 }
 
-.turnkey-card,
-.grade-card {
+.turnkey-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
   padding: 32px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -793,7 +713,7 @@ main[id] {
 }
 
 .check-list {
-  margin: 22px 0 0;
+  margin: 22px 0 24px;
   padding: 0;
   border-top: 1px solid var(--line);
   list-style: none;
@@ -823,7 +743,7 @@ main[id] {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 22px;
+  margin-top: auto;
   padding-top: 20px;
   border-top: 1px solid var(--line);
 }
@@ -846,105 +766,6 @@ main[id] {
   color: var(--ink-soft);
   font-size: 0.6875rem;
   line-height: 1.4;
-}
-
-.grade-card {
-  padding-top: 28px;
-  padding-bottom: 30px;
-}
-
-.grade-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 18px;
-}
-
-.grade-head h3 {
-  margin-bottom: 5px;
-  font-size: 1.0625rem;
-  line-height: 1.3;
-}
-
-.grade-head p {
-  max-width: 300px;
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 0.8125rem;
-  line-height: 1.55;
-}
-
-.grade-tabs {
-  display: flex;
-  gap: 12px;
-  border-bottom: 1px solid var(--line);
-}
-
-.grade-tab {
-  flex: 1;
-  margin-bottom: -1px;
-  padding: 12px 0;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: transparent;
-  color: var(--ink-soft);
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.4;
-  text-align: center;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.grade-tab:hover {
-  color: var(--ink);
-}
-
-.grade-tab.is-active {
-  border-bottom-color: var(--gold);
-  color: var(--ink);
-}
-
-.grade-panel {
-  padding-top: 20px;
-}
-
-.grade-panel[hidden] {
-  display: none;
-}
-
-.grade-panel.is-active {
-  animation: panel-fade 0.22s ease-out both;
-}
-
-.grade-row {
-  display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.grade-row:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-.grade-key {
-  padding-top: 2px;
-  color: var(--ink-soft);
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-
-.grade-row p {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 0.875rem;
-  line-height: 1.55;
 }
 
 /* 8. Programs
@@ -1072,6 +893,9 @@ main[id] {
 
 .link-cta {
   align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin-top: auto;
   padding-bottom: 2px;
   border-bottom: 1px solid #d9cff2;
@@ -1079,12 +903,29 @@ main[id] {
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.4;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition: transform 0.18s ease, border-color 0.2s ease, color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.link-cta::after {
+  content: "\2192";
+  display: inline-block;
+  transition: transform 0.2s ease;
 }
 
 .link-cta:hover {
   border-bottom-color: var(--ink);
   color: var(--ink);
+  text-shadow: 0 5px 12px rgba(21, 18, 43, 0.18);
+  transform: translateY(-2px);
+}
+
+.link-cta:hover::after {
+  transform: translateX(4px);
+}
+
+.link-cta:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.08s;
 }
 
 /* 9. Curriculum pillars
@@ -1627,17 +1468,6 @@ main[id] {
 
 /* 15. Motion & responsive
    -------------------------------------------------------------------------- */
-@keyframes panel-fade {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .js .reveal {
   opacity: 0;
   transform: translateY(14px);
@@ -1667,6 +1497,30 @@ main[id] {
 
   .faq-a {
     transition: none;
+  }
+
+  .btn::after {
+    display: none;
+  }
+
+  .btn:not(:disabled):hover,
+  .btn:not(:disabled):active,
+  .link-cta:hover,
+  .link-cta:active {
+    transform: none;
+  }
+
+  .btn:not(:disabled):hover {
+    box-shadow: none;
+  }
+
+  .link-cta:hover {
+    text-shadow: none;
+  }
+
+  .link-cta::after,
+  .link-cta:hover::after {
+    transform: none;
   }
 }
 
@@ -1742,17 +1596,10 @@ main[id] {
 }
 
 @media (max-width: 900px) {
-  .workshop-panel {
+  .workshop-card {
     grid-template-columns: 1fr;
     gap: 32px;
-    padding: 36px 0 40px;
-  }
-
-  .workshop-specs {
-    padding-top: 24px;
-    padding-left: 0;
-    border-top: 1px solid var(--line);
-    border-left: 0;
+    padding: 32px;
   }
 
   .pillars-grid {
@@ -1848,34 +1695,18 @@ main[id] {
     margin-bottom: 0;
   }
 
-  .workshop-tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .workshop-tab {
-    padding: 14px 6px;
-    font-size: 0.8125rem;
-  }
-
   .workshop-copy h3 {
     font-size: 1.625rem;
   }
 
-  .workshop-foot {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .workshop-controls {
-    align-self: stretch;
-    justify-content: flex-end;
-  }
-
   .turnkey-card,
-  .grade-card,
-  .form-card {
+  .form-card,
+  .workshop-card {
     padding: 26px;
+  }
+
+  .deliver-box {
+    padding: 22px;
   }
 
   .cta-band {
@@ -1962,22 +1793,13 @@ main[id] {
     width: auto;
   }
 
-  .workshop-controls {
-    justify-content: space-between;
+  .workshop-cta {
+    width: 100%;
   }
 
   .field-row {
     grid-template-columns: 1fr;
     gap: 0;
-  }
-
-  .grade-row {
-    grid-template-columns: 1fr;
-    gap: 4px;
-  }
-
-  .grade-key {
-    padding-top: 0;
   }
 
   .contact-row {
@@ -2020,9 +1842,5 @@ main[id] {
 
   .metric-value {
     font-size: 1.375rem;
-  }
-
-  .workshop-tab {
-    font-size: 0.75rem;
   }
 }
