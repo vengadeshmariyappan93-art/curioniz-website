@@ -1,5 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#ffffff"/>
-  <rect x="1" y="1" width="62" height="62" rx="14" fill="none" stroke="#e7e2f2" stroke-width="2"/>
-  <polygon fill="#7c0ac1" points="13,15 51,15 51,23 26,41 51,41 51,49 13,49 13,41 38,23 13,23"/>
+  <defs>
+    <linearGradient id="curioniz-grad" gradientUnits="userSpaceOnUse" x1="13" y1="50" x2="50" y2="16">
+      <stop offset="0%" stop-color="#5b019f"/>
+      <stop offset="56%" stop-color="#7c0ac1"/>
+      <stop offset="86%" stop-color="#fca106"/>
+      <stop offset="100%" stop-color="#fca106"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#ffffff" stroke="#e7e2f2" stroke-width="2"/>
+  <path d="M 45.31 20.69 A 16 16 0 1 0 45.31 43.31" fill="none" stroke="url(#curioniz-grad)" stroke-width="10" stroke-linecap="round"/>
 </svg>
